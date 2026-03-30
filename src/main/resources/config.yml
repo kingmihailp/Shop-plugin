@@ -1,0 +1,72 @@
+# ============================================================
+#                     ShopPlugin Config
+# ============================================================
+
+shop:
+  # Title of the shop inventory (supports & color codes)
+  title: "&6&lServer Shop"
+
+  # Number of rows in the shop inventory (1-6)
+  rows: 3
+
+  # Message sent when a player opens the shop
+  open-message: "&aWelcome to the shop! Click an item to learn more."
+
+  # Items in the shop.
+  # Each entry requires:
+  #   material   - Bukkit Material name (e.g. DIAMOND, GOLDEN_SWORD)
+  #   slot       - Inventory slot (0-based, max = rows*9 - 1)
+  #   name       - Display name shown in the inventory (supports & color codes)
+  #   lore       - List of lore lines shown on hover (supports & color codes)
+  #   click-message - Message sent to the player when they click the item
+  #   amount     - Stack size of the display item (default: 1)
+  items:
+    - material: DIAMOND
+      slot: 10
+      name: "&b&lDiamond"
+      lore:
+        - "&7A precious gemstone."
+        - ""
+        - "&ePrice: &a$500"
+        - "&7Click to purchase!"
+      click-message: "&aYou selected &bDiamond&a! Price: &2$500"
+      amount: 1
+
+    - material: GOLDEN_SWORD
+      slot: 12
+      name: "&6&lGolden Sword"
+      lore:
+        - "&7A shiny golden sword."
+        - ""
+        - "&ePrice: &a$300"
+        - "&7Click to purchase!"
+      click-message: "&aYou selected &6Golden Sword&a! Price: &2$300"
+      amount: 1
+
+    - material: IRON_CHESTPLATE
+      slot: 14
+      name: "&7&lIron Chestplate"
+      lore:
+        - "&7Solid iron armor."
+        - ""
+        - "&ePrice: &a$250"
+        - "&7Click to purchase!"
+      click-message: "&aYou selected &7Iron Chestplate&a! Price: &2$250"
+      amount: 1
+
+    - material: GOLDEN_APPLE
+      slot: 16
+      name: "&6&lGolden Apple"
+      lore:
+        - "&7Restores health and grants effects."
+        - ""
+        - "&ePrice: &a$150"
+        - "&7Click to purchase!"
+      click-message: "&aYou selected &6Golden Apple&a! Price: &2$150"
+      amount: 1
+
+  # Filler item placed in all empty slots (set material to AIR to disable)
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
