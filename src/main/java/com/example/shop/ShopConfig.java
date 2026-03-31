@@ -5,6 +5,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class ShopConfig {
 
@@ -36,19 +37,9 @@ public class ShopConfig {
         List<?> rawItems = cfg.getList("shop.items");
         if (rawItems != null) {
             for (Object obj : rawItems) {
-                if (obj instanceof ConfigurationSection section) {
-                    parseItem(section);
-                }
-            }
-        }
-
-        // config.yml stores items as a list of maps — handle both representations
-        if (items.isEmpty()) {
-            ConfigurationSection itemsSection = cfg.getConfigurationSection("shop.items");
-            if (itemsSection != null) {
-                for (String key : itemsSection.getKeys(false)) {
-                    ConfigurationSection section = itemsSection.getConfigurationSection(key);
-                    if (section != null) parseItem(section);
+                // Bukkit deserialises YAML list-of-maps as List<Map<String,Object>>
+                if (obj instanceof Map<?, ?> map) {
+                    parseItemFromMap(map);
                 }
             }
         }
@@ -63,6 +54,32 @@ public class ShopConfig {
             fillerMaterial = "GRAY_STAINED_GLASS_PANE";
             fillerName = " ";
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    private void parseItemFromMap(Map<?, ?> map) {
+        String material = getString(map, "material", "STONE");
+        int slot = getInt(map, "slot", 0);
+        String name = getString(map, "name", "&fItem");
+        Object rawLore = map.get("lore");
+        List<String> lore = (rawLore instanceof List<?> l)
+                ? l.stream().map(Object::toString).toList()
+                : List.of();
+        String clickMessage = getString(map, "click-message", "");
+        int amount = Math.max(1, Math.min(64, getInt(map, "amount", 1)));
+        items.add(new ShopItem(material, slot, name, lore, clickMessage, amount));
+    }
+
+    private String getString(Map<?, ?> map, String key, String def) {
+        Object v = map.get(key);
+        return v != null ? v.toString() : def;
+    }
+
+    private int getInt(Map<?, ?> map, String key, int def) {
+        Object v = map.get(key);
+        if (v instanceof Number n) return n.intValue();
+        if (v != null) try { return Integer.parseInt(v.toString()); } catch (NumberFormatException ignored) {}
+        return def;
     }
 
     private void parseItem(ConfigurationSection section) {
