@@ -1,5 +1,5 @@
 name: ShopPlugin
-version: '${project.version}'
+version: '${version}'
 main: com.example.shop.ShopPlugin
 api-version: '1.21'
 description: A configurable shop GUI plugin
